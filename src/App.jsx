@@ -8,7 +8,7 @@ import Login from './auth/login/login';
 import ForgotPassword from './auth/rest/rest';
 import Wishlist from './pages/wishlist/wishlist';
 
-
+import Checkout from './pages/Checkout/Checkout';
 
 
 // Vaqtinchalik sahifalar
@@ -27,7 +27,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
-       
+       <Route path="/checkout" element={<Checkout />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
         <Route path="/wishlist" element={<Wishlist />} />
