@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FiTrash2, FiPlus, FiMinus, FiShoppingBag, FiArrowLeft, FiShield, FiTruck, FiCheck } from 'react-icons/fi';
 
 export default function Cart() {
-  // Vaqtinchalik savatchadagi mahsulotlar
+  const navigate = useNavigate();
+
   const [cartItems, setCartItems] = useState([
     {
       id: 1,
@@ -25,7 +26,6 @@ export default function Cart() {
     }
   ]);
 
-  // Miqdorni o'zgartirish (+ / -)
   const updateQuantity = (id, delta) => {
     setCartItems(cartItems.map(item => {
       if (item.id === id) {
@@ -36,21 +36,17 @@ export default function Cart() {
     }));
   };
 
-  // Savatchadan o'chirish
   const removeItem = (id) => {
     setCartItems(cartItems.filter(item => item.id !== id));
   };
 
-  // Hisob-kitoblar
   const totalItemsCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const rawTotal = cartItems.reduce((acc, item) => acc + (item.oldPrice * item.quantity), 0);
   const currentTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
   const discountAmount = rawTotal - currentTotal;
-  const deliveryFee = 0; // Bepul yetkazish
 
   return (
     <div className="container py-4 pb-5">
-
       <style>{`
         .cart-item-card {
           border: 1px solid rgba(0, 0, 0, 0.07);
@@ -100,7 +96,6 @@ export default function Cart() {
         }
       `}</style>
 
-      {/* Sarlavha qismi */}
       <div className="d-flex align-items-center justify-content-between mb-4 px-1">
         <div>
           <h2 className="fw-bold text-black m-0 d-flex align-items-center gap-2">
@@ -118,24 +113,14 @@ export default function Cart() {
 
       {cartItems.length > 0 ? (
         <div className="row g-4">
-          
-          {/* ================= 1. MAHSULOTLAR RO'YXATI (Chap tomon) ================= */}
           <div className="col-12 col-lg-8">
             <div className="d-flex flex-column gap-3">
               {cartItems.map((item) => (
                 <div key={item.id} className="cart-item-card bg-white p-3 p-md-4">
                   <div className="d-flex gap-3 align-items-start">
-                    
-                    {/* Mahsulot rasmi */}
                     <div className="cart-img-wrap bg-light">
-                      <img 
-                        src={item.image} 
-                        alt={item.title} 
-                        className="w-100 h-100 object-fit-cover" 
-                      />
+                      <img src={item.image} alt={item.title} className="w-100 h-100 object-fit-cover" />
                     </div>
-
-                    {/* Ma'lumotlar */}
                     <div className="flex-grow-1">
                       <div className="d-flex justify-content-between align-items-start gap-2">
                         <div>
@@ -146,8 +131,6 @@ export default function Cart() {
                             {item.title}
                           </h6>
                         </div>
-
-                        {/* O'chirish tugmasi */}
                         <button 
                           onClick={() => removeItem(item.id)}
                           className="btn btn-light rounded-circle p-2 text-secondary border-0 shadow-none"
@@ -157,10 +140,7 @@ export default function Cart() {
                         </button>
                       </div>
 
-                      {/* Narx va Sanoq (Quantity) */}
                       <div className="d-flex flex-wrap align-items-center justify-content-between mt-3 pt-2 border-top border-opacity-10 gap-2">
-                        
-                        {/* Miqdor hisoblagich */}
                         <div className="d-flex align-items-center gap-2">
                           <button 
                             onClick={() => updateQuantity(item.id, -1)}
@@ -180,7 +160,6 @@ export default function Cart() {
                           </button>
                         </div>
 
-                        {/* Narx ko'rsatkichlari */}
                         <div className="text-end">
                           <div className="text-muted text-decoration-line-through" style={{ fontSize: '11px' }}>
                             {(item.oldPrice * item.quantity).toLocaleString()} so'm
@@ -189,16 +168,13 @@ export default function Cart() {
                             {(item.price * item.quantity).toLocaleString()} so'm
                           </div>
                         </div>
-
                       </div>
-
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Qo'shimcha xavfsizlik va yetkazib berish kafolatlari */}
             <div className="row g-2 mt-3">
               <div className="col-12 col-md-6">
                 <div className="p-3 bg-light rounded-3 d-flex align-items-center gap-2 border border-opacity-10">
@@ -215,7 +191,6 @@ export default function Cart() {
             </div>
           </div>
 
-          {/* ================= 2. BUYURTMA XULOSASI (O'ng tomon) ================= */}
           <div className="col-12 col-lg-4">
             <div className="summary-card bg-white p-4">
               <h5 className="fw-bold text-black mb-3">Buyurtma xulosasi</h5>
@@ -244,9 +219,8 @@ export default function Cart() {
                 </div>
               </div>
 
-              {/* Buyurtmani rasmiylashtirish tugmasi */}
               <button 
-                onClick={() => alert("Buyurtmani rasmiylashtirish boshlandi!")}
+                onClick={() => navigate('/checkout')}
                 className="checkout-btn btn text-white w-100 py-3 rounded-pill fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm mb-3"
                 style={{ fontSize: '14px' }}
               >
@@ -259,10 +233,8 @@ export default function Cart() {
               </div>
             </div>
           </div>
-
         </div>
       ) : (
-        /* ================= 3. SAVATCHA BO'SH HOLATI ================= */
         <div className="text-center py-5 bg-white border border-opacity-10 rounded-4 shadow-sm my-4">
           <div className="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle p-4 mb-3" style={{ width: '80px', height: '80px' }}>
             <FiShoppingBag size={36} />
@@ -276,7 +248,6 @@ export default function Cart() {
           </Link>
         </div>
       )}
-
     </div>
   );
 }
