@@ -3,12 +3,18 @@ import { Routes, Route } from 'react-router-dom';
 import Home from './pages/home/home';
 import NavigationBar from './components/Navbar/navbar';
 import Register from './auth/register/register'; 
+import Cart from './pages/cart/cart';
 import Login from './auth/login/login';
 import ForgotPassword from './auth/rest/rest';
+import Wishlist from './pages/wishlist/wishlist';
+
+
+
+
 // Vaqtinchalik sahifalar
 const Products = () => <div className="container mt-4"><h2>Mahsulotlar ro'yxati</h2></div>;
 const Canvas3D = () => <div className="container mt-4"><h2>✨ 3D Mahsulot ko'rinishi</h2></div>;
-const Cart = () => <div className="container mt-4"><h2>🛍️ Savatcha</h2></div>;
+
 
 
 function App() {
@@ -21,9 +27,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
-        <Route path="/canvas3d" element={<Canvas3D />} />
+       
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path='/rest' element={<ForgotPassword/>} />
         <Route path="/register" element={<Register />} /> {/* <-- Mana bu yerga Register qo'shildi */}
       </Routes>
