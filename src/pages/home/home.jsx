@@ -34,7 +34,7 @@ export default function Home() {
       <div className="product-wrapper">
         <div className="product-container">
           
-          {/* Yuqori qism (Rasm - Bosganda ProductDetail ga o'tadi)[cite: 1] */}
+          {/* Yuqori qism (Rasm - Bosganda ProductDetail ga o'tadi) */}
           <div className="product-top" style={{ backgroundImage: `url(${item.image})` }}>
             <Link to={`/product/${item.id}`} className="position-absolute w-100 h-100 top-0 start-0 z-1"></Link>
             
@@ -52,7 +52,7 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Pastki qism (Slayd panel)[cite: 1] */}
+          {/* Pastki qism (Slayd panel) */}
           <div className={`product-bottom-wrap ${isClicked ? 'clicked' : ''}`}>
             
             {/* Chap tomon: Mahsulot nomi va narxi */}
@@ -91,8 +91,11 @@ export default function Home() {
 
         </div>
 
-        {/* Chap yuqori burchakdagi Info qismi (Kengaytirilgan va X yopish tugmasi bilan)[cite: 1] */}
-        <div className={`product-info-overlay ${isInfoOpen ? 'active' : ''}`}>
+        {/* Chap yuqori burchakdagi Info qismi */}
+        <div 
+          className={`product-info-overlay ${isInfoOpen ? 'active' : ''}`}
+          onClick={() => { if (!isInfoOpen) setIsInfoOpen(true); }}
+        >
           
           {isInfoOpen && (
             <button 
@@ -104,7 +107,7 @@ export default function Home() {
             </button>
           )}
 
-          <div className="info-icon" onClick={() => setIsInfoOpen(true)}>
+          <div className="info-icon">
             <FiInfo size={18} />
           </div>
 
@@ -145,7 +148,6 @@ export default function Home() {
     <div className="pb-5 bg-white product-page" style={{ fontFamily: "'Poppins', 'Segoe UI', sans-serif" }}>
 
       <style>{`
-        /* Mediada kichik ekranlarda qat'iy 2 tadan chiqishi uchun grid[cite: 1] */
         .products-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
@@ -166,7 +168,6 @@ export default function Home() {
           }
         }
 
-        /* Proporsional kichraytirilgan ixcham card[cite: 1] */
         .product-wrapper {
           width: 100%;
           max-width: 175px;
@@ -202,7 +203,6 @@ export default function Home() {
           position: relative;
         }
 
-        /* Like animatsiyasi[cite: 1] */
         @keyframes heartPulse {
           0% { transform: scale(1); }
           50% { transform: scale(1.3); }
@@ -327,7 +327,7 @@ export default function Home() {
           background: rgba(255,255,255,0.4);
         }
 
-        /* Chap yuqori burchakdagi Info qismi (kengaytirildi va X yopish tugmasi qo'shildi)[cite: 1] */
+        /* Info qismi faqat bosganda (.active) ochiladi */
         .product-info-overlay {
           z-index: 9;
           background: #dc2626;
@@ -342,7 +342,7 @@ export default function Home() {
           cursor: pointer;
           box-shadow: 2px 2px 10px rgba(220,38,38,0.3);
         }
-        .product-info-overlay:hover, .product-info-overlay.active {
+        .product-info-overlay.active {
           width: 100%;
           left: 0;
           top: 0;
@@ -357,7 +357,7 @@ export default function Home() {
           color: #ffffff;
           transition: opacity 0.2s;
         }
-        .product-info-overlay:hover .info-icon, .product-info-overlay.active .info-icon {
+        .product-info-overlay.active .info-icon {
           opacity: 0;
         }
         
@@ -388,7 +388,7 @@ export default function Home() {
           transition: opacity 0.3s ease, transform 0.3s ease;
           color: #ffffff;
         }
-        .product-info-overlay:hover .info-contents, .product-info-overlay.active .info-contents {
+        .product-info-overlay.active .info-contents {
           opacity: 1;
           transform: translateY(0);
         }
