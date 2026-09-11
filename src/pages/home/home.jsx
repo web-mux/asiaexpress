@@ -34,12 +34,14 @@ export default function Home() {
       <div className="product-wrapper">
         <div className="product-container">
           
-          {/* Yuqori qism (Rasm) */}
+          {/* Yuqori qism (Rasm - Bosganda ProductDetail ga o'tadi)[cite: 1] */}
           <div className="product-top" style={{ backgroundImage: `url(${item.image})` }}>
-            {/* O'ng yuqori burchak: Like tugmasi va animatsiya */}
+            <Link to={`/product/${item.id}`} className="position-absolute w-100 h-100 top-0 start-0 z-1"></Link>
+            
+            {/* Like tugmasi */}
             <button 
               className={`product-like-btn ${isLiked ? 'liked' : ''}`}
-              onClick={() => setIsLiked(!isLiked)}
+              onClick={(e) => { e.stopPropagation(); setIsLiked(!isLiked); }}
               title="Sevimlilarga qo'shish"
             >
               <FiHeart 
@@ -50,7 +52,7 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Pastki qism (Slayd panel) */}
+          {/* Pastki qism (Slayd panel)[cite: 1] */}
           <div className={`product-bottom-wrap ${isClicked ? 'clicked' : ''}`}>
             
             {/* Chap tomon: Mahsulot nomi va narxi */}
@@ -89,25 +91,25 @@ export default function Home() {
 
         </div>
 
-        {/* Chap yuqori burchakdagi Info qismi va yopish tugmasi */}
+        {/* Chap yuqori burchakdagi Info qismi (Kengaytirilgan va X yopish tugmasi bilan)[cite: 1] */}
         <div className={`product-info-overlay ${isInfoOpen ? 'active' : ''}`}>
           
           {isInfoOpen && (
             <button 
               className="info-close-btn"
-              onClick={() => setIsInfoOpen(false)}
+              onClick={(e) => { e.stopPropagation(); setIsInfoOpen(false); }}
               title="Yopish"
             >
-              <FiX size={15} color="#ffffff" />
+              <FiX size={16} color="#ffffff" />
             </button>
           )}
 
           <div className="info-icon" onClick={() => setIsInfoOpen(true)}>
-            <FiInfo size={16} />
+            <FiInfo size={18} />
           </div>
 
           <div className="info-contents">
-            <h4 className="fw-bold mb-2" style={{ fontSize: '13px', color: '#ffffff' }}>Xususiyatlari</h4>
+            <h4 className="fw-bold mb-3" style={{ fontSize: '13px', color: '#ffffff' }}>Xususiyatlari</h4>
             <table>
               <tbody>
                 <tr>
@@ -143,28 +145,28 @@ export default function Home() {
     <div className="pb-5 bg-white product-page" style={{ fontFamily: "'Poppins', 'Segoe UI', sans-serif" }}>
 
       <style>{`
-        /* Mediada kichik ekranlarda qat'iy 2 tadan chiqishi uchun grid */
+        /* Mediada kichik ekranlarda qat'iy 2 tadan chiqishi uchun grid[cite: 1] */
         .products-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 10px;
+          gap: 12px;
           justify-items: center;
-          padding: 0 4px;
+          padding: 0 8px;
         }
         @media (min-width: 768px) {
           .products-grid {
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
+            gap: 20px;
           }
         }
         @media (min-width: 1200px) {
           .products-grid {
             grid-template-columns: repeat(5, 1fr);
-            gap: 14px;
+            gap: 20px;
           }
         }
 
-        /* Card o'lchami to'g'ridan-to'g'ri kichraytirildi (bo'sh joylarsiz) */
+        /* Proporsional kichraytirilgan ixcham card[cite: 1] */
         .product-wrapper {
           width: 100%;
           max-width: 175px;
@@ -173,13 +175,15 @@ export default function Home() {
           position: relative;
           overflow: hidden;
           border-radius: 14px;
-          box-shadow: 0 3px 10px rgba(220,38,38,0.06);
+          box-shadow: 0 4px 12px rgba(220,38,38,0.08);
           border: 1px solid rgba(220,38,38,0.15);
+          display: flex;
+          flex-direction: column;
           transition: box-shadow 0.4s, transform 0.4s;
         }
         .product-wrapper:hover {
           transform: translateY(-3px);
-          box-shadow: 0 8px 20px rgba(220,38,38,0.18);
+          box-shadow: 0 10px 22px rgba(220,38,38,0.2);
         }
         
         .product-container {
@@ -198,19 +202,19 @@ export default function Home() {
           position: relative;
         }
 
-        /* Like animatsiyasi */
+        /* Like animatsiyasi[cite: 1] */
         @keyframes heartPulse {
           0% { transform: scale(1); }
-          50% { transform: scale(1.25); }
+          50% { transform: scale(1.3); }
           100% { transform: scale(1); }
         }
 
         .product-like-btn {
           position: absolute;
-          top: 8px;
-          right: 8px;
-          width: 30px;
-          height: 30px;
+          top: 10px;
+          right: 10px;
+          width: 32px;
+          height: 32px;
           background: #ffffff;
           border-radius: 50%;
           display: flex;
@@ -219,8 +223,8 @@ export default function Home() {
           cursor: pointer;
           border: 1px solid rgba(220,38,38,0.2);
           transition: transform 0.2s, background-color 0.2s;
-          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-          z-index: 5;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          z-index: 3;
         }
         .product-like-btn:hover {
           transform: scale(1.1);
@@ -257,7 +261,7 @@ export default function Home() {
           font-size: 11px;
           font-weight: 600;
           color: #111111;
-          margin: 0 0 1px 0;
+          margin: 0 0 2px 0;
           display: -webkit-box;
           -webkit-line-clamp: 1;
           -webkit-box-orient: vertical;
@@ -270,8 +274,8 @@ export default function Home() {
           margin: 0;
         }
         .buy-action-btn {
-          width: 30px;
-          height: 30px;
+          width: 32px;
+          height: 32px;
           background: #dc2626;
           border-radius: 8px;
           display: flex;
@@ -282,6 +286,7 @@ export default function Home() {
           transition: background 0.2s;
           border: none;
           flex-shrink: 0;
+          z-index: 2;
         }
         .buy-action-btn:hover {
           background: #991b1b;
@@ -304,8 +309,8 @@ export default function Home() {
           color: #ffffff;
         }
         .remove-action-btn {
-          width: 26px;
-          height: 26px;
+          width: 28px;
+          height: 28px;
           background: rgba(255,255,255,0.2);
           border-radius: 6px;
           display: flex;
@@ -316,21 +321,22 @@ export default function Home() {
           border: none;
           flex-shrink: 0;
           transition: background 0.2s;
+          z-index: 2;
         }
         .remove-action-btn:hover {
           background: rgba(255,255,255,0.4);
         }
 
-        /* Chap yuqori burchakdagi Info qismi va yopish tugmasi */
+        /* Chap yuqori burchakdagi Info qismi (kengaytirildi va X yopish tugmasi qo'shildi)[cite: 1] */
         .product-info-overlay {
           z-index: 9;
           background: #dc2626;
-          width: 100px;
-          height: 100px;
+          width: 150px;
+          height: 150px;
           position: absolute;
-          top: -50px;
-          left: -50px;
-          border-radius: 0px 0px 110px 0px;
+          top: -75px;
+          left: -75px;
+          border-radius: 0px 0px 160px 0px;
           transition: all 0.4s ease;
           overflow: hidden;
           cursor: pointer;
@@ -346,8 +352,8 @@ export default function Home() {
         }
         .info-icon {
           position: absolute;
-          left: 58px;
-          top: 58px;
+          left: 78px;
+          top: 78px;
           color: #ffffff;
           transition: opacity 0.2s;
         }
@@ -357,13 +363,13 @@ export default function Home() {
         
         .info-close-btn {
           position: absolute;
-          top: 10px;
-          right: 10px;
-          background: rgba(255,255,255,0.2);
+          top: 12px;
+          right: 12px;
+          background: rgba(255,255,255,0.25);
           border: none;
           border-radius: 50%;
-          width: 26px;
-          height: 26px;
+          width: 30px;
+          height: 30px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -372,11 +378,11 @@ export default function Home() {
           transition: background 0.2s;
         }
         .info-close-btn:hover {
-          background: rgba(255,255,255,0.4);
+          background: rgba(255,255,255,0.45);
         }
 
         .info-contents {
-          padding: 16px;
+          padding: 22px;
           opacity: 0;
           transform: translateY(-8px);
           transition: opacity 0.3s ease, transform 0.3s ease;
@@ -394,7 +400,7 @@ export default function Home() {
           color: #ffffff;
         }
         .info-contents th, .info-contents td {
-          padding: 4px 0;
+          padding: 5px 0;
           border-bottom: 1px solid rgba(255,255,255,0.2);
           color: #ffffff;
         }
