@@ -168,6 +168,7 @@ export default function Home() {
           }
         }
 
+        /* MOBIL UCHUN: Kichikroq va ixcham o'lcham */
         .product-wrapper {
           width: 100%;
           max-width: 175px;
@@ -182,6 +183,22 @@ export default function Home() {
           flex-direction: column;
           transition: box-shadow 0.4s, transform 0.4s;
         }
+
+        /* KOMPYUTER (DESKTOP) UCHUN: Sal kattaroq va kengroq o'lcham */
+        @media (min-width: 992px) {
+          .product-wrapper {
+            max-width: 220px;
+            height: 350px;
+            border-radius: 18px;
+          }
+          .panel-left .details h1 {
+            font-size: 13px !important;
+          }
+          .panel-left .details p {
+            font-size: 13px !important;
+          }
+        }
+
         .product-wrapper:hover {
           transform: translateY(-3px);
           box-shadow: 0 10px 22px rgba(220,38,38,0.2);
@@ -327,7 +344,7 @@ export default function Home() {
           background: rgba(255,255,255,0.4);
         }
 
-        /* Info qismi faqat bosganda (.active) ochiladi */
+        /* Info qismi */
         .product-info-overlay {
           z-index: 9;
           background: #dc2626;
