@@ -1,183 +1,365 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Banner from '../banner/banner';
-import { FiHeart, FiStar, FiShoppingBag, FiZap, FiShield } from 'react-icons/fi';
+import { FiHeart, FiShoppingBag, FiInfo, FiX, FiZap, FiShield, FiStar } from 'react-icons/fi';
 
 export default function Home() {
   const famousProducts = [
-    { id: 1, title: "Universal changyutgich va tozalagich", price: "189 000 so'm", oldPrice: "280 000 so'm", rating: 4.9, reviews: 572, image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 2, title: "Simsiz quloqchinlar Pro Wireless", price: "249 000 so'm", oldPrice: "350 000 so'm", rating: 4.8, reviews: 2542, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 3, title: "Smartfon Asia Express Phone X12", price: "3 499 000 so'm", oldPrice: "3 999 000 so'm", rating: 5.0, reviews: 120, image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 4, title: "Klassik qora krossovkalar yozgi", price: "299 000 so'm", oldPrice: "450 000 so'm", rating: 4.7, reviews: 89, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 5, title: "Erkaklar uchun zamonaviy qo'l soati", price: "150 000 so'm", oldPrice: "220 000 so'm", rating: 4.6, reviews: 310, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 6, title: "Sport ryukzagi suv o'tkazmaydigan", price: "199 000 so'm", oldPrice: "300 000 so'm", rating: 4.9, reviews: 412, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 7, title: "Stol chirog'i LED sensorli va qulay", price: "120 000 so'm", oldPrice: "180 000 so'm", rating: 4.5, reviews: 95, image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 8, title: "Termo krujka zanglamaydigan po'lat", price: "95 000 so'm", oldPrice: "140 000 so'm", rating: 4.8, reviews: 620, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 9, title: "Kompyuter sichqonchasi Wireless RGB", price: "110 000 so'm", oldPrice: "160 000 so'm", rating: 4.7, reviews: 154, image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 10, title: "Quyoshdan saqlovchi ko'zoynak", price: "85 000 so'm", oldPrice: "130 000 so'm", rating: 4.4, reviews: 78, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" }
+    { id: 1, title: "Universal changyutgich va tozalagich", price: "189 000 so'm", oldPrice: "280 000 so'm", rating: 4.9, reviews: 572, image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=600&auto=format&fit=crop&q=60" },
+    { id: 2, title: "Simsiz quloqchinlar Pro Wireless", price: "249 000 so'm", oldPrice: "350 000 so'm", rating: 4.8, reviews: 2542, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=60" },
+    { id: 3, title: "Smartfon Asia Express Phone X12", price: "3 499 000 so'm", oldPrice: "3 999 000 so'm", rating: 5.0, reviews: 120, image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=60" },
+    { id: 4, title: "Klassik qora krossovkalar yozgi", price: "299 000 so'm", oldPrice: "450 000 so'm", rating: 4.7, reviews: 89, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=60" },
+    { id: 5, title: "Erkaklar uchun zamonaviy qo'l soati", price: "150 000 so'm", oldPrice: "220 000 so'm", rating: 4.6, reviews: 310, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=60" }
   ];
 
   const cheapProducts = [
-    { id: 101, title: "Bolalar partasi va stul to'plami", price: "247 490 so'm", oldPrice: "249 990 so'm", rating: 4.5, reviews: 371, image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 102, title: "Kir yuvish geli Wash&Free 5l", price: "107 910 so'm", oldPrice: "109 110 so'm", rating: 4.9, reviews: 43, image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 103, title: "Elektro skuter qulay va zamonaviy", price: "2 820 090 so'm", oldPrice: "3 037 020 so'm", rating: 4.6, reviews: 123, image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 104, title: "Bimetal radiator 10 talik Dorff", price: "752 400 so'm", oldPrice: "760 000 so'm", rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" },
-    { id: 105, title: "Oshxona pichoqlari to'plami zanglamas", price: "99 000 so'm", oldPrice: "150 000 so'm", rating: 4.7, reviews: 215, image: "https://images.unsplash.com/photo-1593618998160-e34014e67546?w=500&auto=format&fit=crop&q=60", action: "Buyurtma berish" }
+    { id: 101, title: "Bolalar partasi va stul to'plami", price: "247 490 so'm", oldPrice: "249 990 so'm", rating: 4.5, reviews: 371, image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=600&auto=format&fit=crop&q=60" },
+    { id: 102, title: "Kir yuvish geli Wash&Free 5l", price: "107 910 so'm", oldPrice: "109 110 so'm", rating: 4.9, reviews: 43, image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=60" },
+    { id: 103, title: "Elektro skuter qulay va zamonaviy", price: "2 820 090 so'm", oldPrice: "3 037 020 so'm", rating: 4.6, reviews: 123, image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&auto=format&fit=crop&q=60" },
+    { id: 104, title: "Bimetal radiator 10 talik Dorff", price: "752 400 so'm", oldPrice: "760 000 so'm", rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&auto=format&fit=crop&q=60" },
+    { id: 105, title: "Oshxona pichoqlari to'plami zanglamas", price: "99 000 so'm", oldPrice: "150 000 so'm", rating: 4.7, reviews: 215, image: "https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format&fit=crop&q=60" }
   ];
 
-  const ProductCard = ({ item }) => (
-    <div className="product-col">
-      <div className="product-card h-100 border border-opacity-10 shadow-sm rounded-4 position-relative overflow-hidden bg-white d-flex flex-column justify-content-between">
+  const ProductCard = ({ item }) => {
+    const [isClicked, setIsClicked] = useState(false);
+    const [isLiked, setIsLiked] = useState(false);
 
-        <div>
-          {/* Dumaloq oq fondagi like (yurakcha) tugmasi */}
-          <button className="product-fav-btn position-absolute top-0 end-0 btn btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center text-secondary border-0 p-0">
-            <FiHeart className="product-fav-icon" />
-          </button>
-
-          {/* Rasm */}
-          <div className="product-img-wrap position-relative overflow-hidden bg-light">
-            <img
-              src={item.image}
-              alt={item.title}
-              className="product-img"
-              loading="lazy"
-            />
+    return (
+      <div className="product-wrapper">
+        <div className="product-container">
+          
+          {/* Yuqori qism (Rasm) */}
+          <div className="product-top" style={{ backgroundImage: `url(${item.image})` }}>
+            {/* O'ng yuqori burchak: Like tugmasi va animatsiya */}
+            <button 
+              className={`product-like-btn ${isLiked ? 'liked' : ''}`}
+              onClick={() => setIsLiked(!isLiked)}
+              title="Sevimlilarga qo'shish"
+            >
+              <FiHeart 
+                size={18} 
+                color={isLiked ? "#ffffff" : "#dc2626"} 
+                fill={isLiked ? "#ffffff" : "none"} 
+              />
+            </button>
           </div>
 
-          <div className="product-body">
-            <h6 className="product-title text-black fw-normal mb-2">
-              {item.title}
-            </h6>
-
-            <div className="product-rating d-flex align-items-center gap-1 mb-2">
-              <FiStar className="product-star" fill="#ffc107" color="#ffc107" />
-              <span className="fw-bold text-black">{item.rating}</span>
-              <span className="text-muted">({item.reviews})</span>
+          {/* Pastki qism */}
+          <div className={`product-bottom-wrap ${isClicked ? 'clicked' : ''}`}>
+            
+            {/* Chap tomon: Mahsulot nomi va narxi */}
+            <div className="product-panel panel-left">
+              <div className="details">
+                <Link to={`/product/${item.id}`} className="text-decoration-none">
+                  <h1 title={item.title}>{item.title}</h1>
+                </Link>
+                <p>{item.price}</p>
+              </div>
+              <button 
+                className="buy-action-btn"
+                onClick={() => setIsClicked(true)}
+                title="Savatchaga qo'shish"
+              >
+                <FiShoppingBag size={18} />
+              </button>
             </div>
+
+            {/* O'ng tomon: Savatchaga qo'shildi holati */}
+            <div className="product-panel panel-right">
+              <div className="details">
+                <h1>Savatchada</h1>
+                <p>Qo'shildi</p>
+              </div>
+              <button 
+                className="remove-action-btn"
+                onClick={() => setIsClicked(false)}
+                title="Bekor qilish"
+              >
+                <FiX size={18} />
+              </button>
+            </div>
+
           </div>
+
         </div>
 
-        <div className="product-footer">
-          <div className="product-old-price text-muted text-decoration-line-through">
-            {item.oldPrice}
+        {/* Chap yuqori burchakdagi Info (i) tugmasi - Kattalashtirildi */}
+        <div className="product-info-overlay">
+          <div className="info-icon">
+            <FiInfo size={22} />
           </div>
-
-          <div className="product-price fw-bold text-black mb-2">
-            {item.price}
+          <div className="info-contents">
+            <h4 className="fw-bold mb-3" style={{ fontSize: '15px', color: '#ffffff' }}>Xususiyatlari</h4>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Reyting</th>
+                  <td>
+                    <span className="d-flex align-items-center gap-1">
+                      <FiStar size={13} fill="#ffffff" color="#ffffff" /> {item.rating}
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Sharhlar</th>
+                  <td>{item.reviews} ta</td>
+                </tr>
+                <tr>
+                  <th>Eski narx</th>
+                  <td>{item.oldPrice}</td>
+                </tr>
+                <tr>
+                  <th>Kafolat</th>
+                  <td>1 yil</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-
-          {/* Qizil / Bardoviy rangdagi Buyurtma berish tugmasi */}
-          <button className="product-order-btn btn w-100 fw-medium rounded-3 d-flex align-items-center justify-content-center gap-1 shadow-none">
-            <FiShoppingBag className="product-order-icon" />
-            <span>{item.action}</span>
-          </button>
         </div>
 
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
-    <div className="pb-5 bg-white product-page">
+    <div className="pb-5 bg-white product-page" style={{ fontFamily: "'Poppins', 'Segoe UI', sans-serif" }}>
 
       <style>{`
-        /* 5 tadan chiqadigan moslashuvchan Grid */
         .products-grid {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 12px;
+          grid-template-columns: repeat(1, 1fr);
+          gap: 20px;
+          justify-items: center;
         }
-        @media (min-width: 768px) {
+        @media (min-width: 576px) {
+          .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (min-width: 992px) {
           .products-grid {
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
           }
         }
         @media (min-width: 1200px) {
           .products-grid {
-            grid-template-columns: repeat(5, 1fr); /* Vebda aniq 5 tadan */
-            gap: 14px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
           }
         }
 
-        .product-card {
-          padding: 12px;
-          transition: box-shadow 0.2s ease, transform 0.2s ease;
-        }
-        .product-card:hover {
-          box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
-          transform: translateY(-2px);
-        }
-
-        /* Dumaloq to'la turadigan like tugmasi */
-        .product-fav-btn {
-          width: 32px;
-          height: 32px;
-          margin: 10px;
-          z-index: 3;
-          background-color: rgba(255, 255, 255, 0.95) !important;
-          backdrop-filter: blur(4px);
-        }
-        .product-fav-icon {
-          width: 16px;
-          height: 16px;
-        }
-
-        .product-img-wrap {
+        .product-wrapper {
           width: 100%;
-          aspect-ratio: 1 / 1;
-          border-radius: 12px;
-          margin-bottom: 10px;
-        }
-        .product-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-        .product-title {
-          font-size: 13px;
-          line-height: 1.4;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
+          max-width: 235px;
+          height: 380px;
+          background: #ffffff;
+          position: relative;
           overflow: hidden;
-          min-height: 2.8em;
+          border-radius: 16px;
+          box-shadow: 0 4px 15px rgba(220,38,38,0.06);
+          border: 1px solid rgba(220,38,38,0.15);
+          transition: box-shadow 0.4s, transform 0.4s;
         }
-        .product-rating {
-          font-size: 12px;
-        }
-        .product-star {
-          width: 13px;
-          height: 13px;
-        }
-        .product-old-price {
-          font-size: 11px;
-        }
-        .product-price {
-          font-size: 15px;
+        .product-wrapper:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 25px rgba(220,38,38,0.2);
         }
         
-        /* Qizil / Bardoviy rangdagi tugma dizayni */
-        .product-order-btn {
-          background-color: #dc2626 !important; /* Bardoviy / Qizil rang */
-          color: #ffffff !important;
-          font-size: 12px;
-          padding: 8px 0;
-          transition: background-color 0.2s;
-        }
-        .product-order-btn:hover {
-          background-color: #b91c1c !important;
-        }
-        .product-order-icon {
-          width: 14px;
-          height: 14px;
+        .product-container {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
         }
 
-        .section-icon {
-          width: 20px;
-          height: 20px;
+        .product-top {
+          height: 75%;
+          width: 100%;
+          background-repeat: no-repeat;
+          background-position: center center;
+          background-size: cover;
+          position: relative;
+        }
+
+        /* Like tugmasi va bosilgandagi animatsiya */
+        @keyframes heartPulse {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.35); }
+          100% { transform: scale(1); }
+        }
+
+        .product-like-btn {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          width: 38px;
+          height: 38px;
+          background: #ffffff;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          border: 1px solid rgba(220,38,38,0.2);
+          transition: transform 0.2s, background-color 0.2s;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+          z-index: 5;
+        }
+        .product-like-btn:hover {
+          transform: scale(1.1);
+        }
+        .product-like-btn.liked {
+          background-color: #dc2626;
+          border-color: #dc2626;
+          animation: heartPulse 0.4s ease-in-out;
+        }
+
+        .product-bottom-wrap {
+          width: 200%;
+          height: 25%;
+          display: flex;
+          transition: transform 0.4s ease-in-out;
+        }
+        .product-bottom-wrap.clicked {
+          transform: translateX(-50%);
+        }
+
+        .product-panel {
+          width: 50%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 14px;
+        }
+
+        .panel-left {
+          background: #ffffff;
+        }
+        .panel-left .details h1 {
+          font-size: 13px;
+          font-weight: 600;
+          color: #111111;
+          margin: 0 0 2px 0;
+          display: -webkit-box;
+          -webkit-line-clamp: 1;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .panel-left .details p {
+          font-size: 13px;
+          font-weight: 700;
+          color: #dc2626;
+          margin: 0;
+        }
+        .buy-action-btn {
+          width: 38px;
+          height: 38px;
+          background: #dc2626;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #ffffff;
+          cursor: pointer;
+          transition: background 0.2s;
+          border: none;
+          flex-shrink: 0;
+        }
+        .buy-action-btn:hover {
+          background: #991b1b;
+        }
+
+        .panel-right {
+          background: #dc2626;
+          color: #ffffff;
+        }
+        .panel-right .details h1 {
+          font-size: 12px;
+          font-weight: 700;
+          margin: 0 0 1px 0;
+          color: #ffffff;
+        }
+        .panel-right .details p {
+          font-size: 11px;
+          opacity: 0.9;
+          margin: 0;
+          color: #ffffff;
+        }
+        .remove-action-btn {
+          width: 34px;
+          height: 34px;
+          background: rgba(255,255,255,0.2);
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #ffffff;
+          cursor: pointer;
+          border: none;
+          flex-shrink: 0;
+          transition: background 0.2s;
+        }
+        .remove-action-btn:hover {
+          background: rgba(255,255,255,0.4);
+        }
+
+        /* Chap yuqori burchakdagi Info qismi - Kengaytirildi */
+        .product-info-overlay {
+          z-index: 9;
+          background: #dc2626;
+          width: 170px;
+          height: 170px;
+          position: absolute;
+          top: -85px;
+          left: -85px;
+          border-radius: 0px 0px 180px 0px;
+          transition: all 0.4s ease;
+          overflow: hidden;
+          cursor: pointer;
+          box-shadow: 4px 4px 15px rgba(220,38,38,0.3);
+        }
+        .product-info-overlay:hover {
+          width: 100%;
+          left: 0;
+          top: 0;
+          border-radius: 0;
+          height: 75%;
+          cursor: default;
+        }
+        .info-icon {
+          position: absolute;
+          left: 98px;
+          top: 98px;
+          color: #ffffff;
+          transition: opacity 0.2s;
+        }
+        .product-info-overlay:hover .info-icon {
+          opacity: 0;
+        }
+        
+        .info-contents {
+          padding: 28px;
+          opacity: 0;
+          transform: translateY(-15px);
+          transition: opacity 0.3s ease, transform 0.3s ease;
+          color: #ffffff;
+        }
+        .product-info-overlay:hover .info-contents {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .info-contents table {
+          width: 100%;
+          font-size: 13px;
+          text-align: left;
+          border-collapse: collapse;
+          color: #ffffff;
+        }
+        .info-contents th, .info-contents td {
+          padding: 8px 0;
+          border-bottom: 1px solid rgba(255,255,255,0.25);
+          color: #ffffff;
         }
       `}</style>
 
@@ -187,9 +369,9 @@ export default function Home() {
       {/* ================= 1. MASHHUR MAHSULOTLAR ================= */}
       <div className="container my-4">
         <div className="d-flex align-items-center justify-content-between mb-3 px-2">
-          <h3 className="fw-bold fs-4 m-0 text-black d-flex align-items-center gap-2">
+          <h3 className="fw-bold fs-4 m-0 text-dark d-flex align-items-center gap-2" style={{ color: '#dc2626' }}>
             Mashhur mahsulotlar
-            <FiZap className="section-icon" color="#f59e0b" fill="#f59e0b" />
+            <FiZap className="section-icon" color="#dc2626" fill="#dc2626" size={20} />
           </h3>
         </div>
 
@@ -204,9 +386,9 @@ export default function Home() {
       {/* ================= 2. ARZON NARXLAR KAFOLATI ================= */}
       <div className="container my-5">
         <div className="d-flex align-items-center justify-content-between mb-3 px-2">
-          <h3 className="fw-bold fs-4 m-0 text-black d-flex align-items-center gap-2">
+          <h3 className="fw-bold fs-4 m-0 text-dark d-flex align-items-center gap-2" style={{ color: '#dc2626' }}>
             Arzon narxlar kafolati
-            <FiShield className="section-icon" color="#dc2626" />
+            <FiShield className="section-icon" color="#dc2626" size={20} />
           </h3>
         </div>
 

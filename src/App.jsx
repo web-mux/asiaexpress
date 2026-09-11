@@ -8,7 +8,8 @@ import Login from './auth/login/login';
 import ForgotPassword from './auth/rest/rest';
 import Wishlist from './pages/wishlist/wishlist';
 import Checkout from './pages/Checkout/Checkout';
-
+import ProductDetail from './pages/ProductDetail/ProductDetail';
+import ProductCardCustom from './pages/ProductCard/ProductCard';
 // Vaqtinchalik sahifalar
 const Products = () => <div className="container mt-4"><h2>Mahsulotlar ro'yxati</h2></div>;
 const Canvas3D = () => <div className="container mt-4"><h2>✨ 3D Mahsulot ko'rinishi</h2></div>;
@@ -30,6 +31,8 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path='/products' element={<ProductCardCustom/>}/>
       </Routes>
     </div>
   );
