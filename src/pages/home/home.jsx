@@ -9,7 +9,12 @@ export default function Home() {
     { id: 2, title: "Simsiz quloqchinlar Pro Wireless", price: "249 000 so'm", oldPrice: "350 000 so'm", rating: 4.8, reviews: 2542, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=60" },
     { id: 3, title: "Smartfon Asia Express Phone X12", price: "3 499 000 so'm", oldPrice: "3 999 000 so'm", rating: 5.0, reviews: 120, image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=60" },
     { id: 4, title: "Klassik qora krossovkalar yozgi", price: "299 000 so'm", oldPrice: "450 000 so'm", rating: 4.7, reviews: 89, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=60" },
-    { id: 5, title: "Erkaklar uchun zamonaviy qo'l soati", price: "150 000 so'm", oldPrice: "220 000 so'm", rating: 4.6, reviews: 310, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=60" }
+    { id: 5, title: "Erkaklar uchun zamonaviy qo'l soati", price: "150 000 so'm", oldPrice: "220 000 so'm", rating: 4.6, reviews: 310, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=60" },
+    { id: 6, title: "Sport ryukzagi suv o'tkazmaydigan", price: "199 000 so'm", oldPrice: "300 000 so'm", rating: 4.9, reviews: 412, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=60" },
+    { id: 7, title: "Stol chirog'i LED sensorli va qulay", price: "120 000 so'm", oldPrice: "180 000 so'm", rating: 4.5, reviews: 95, image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&auto=format&fit=crop&q=60" },
+    { id: 8, title: "Termo krujka zanglamaydigan po'lat", price: "95 000 so'm", oldPrice: "140 000 so'm", rating: 4.8, reviews: 620, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=60" },
+    { id: 9, title: "Kompyuter sichqonchasi Wireless RGB", price: "110 000 so'm", oldPrice: "160 000 so'm", rating: 4.7, reviews: 154, image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600&auto=format&fit=crop&q=60" },
+    { id: 10, title: "Quyoshdan saqlovchi ko'zoynak", price: "85 000 so'm", oldPrice: "130 000 so'm", rating: 4.4, reviews: 78, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=60" }
   ];
 
   const cheapProducts = [
@@ -23,6 +28,7 @@ export default function Home() {
   const ProductCard = ({ item }) => {
     const [isClicked, setIsClicked] = useState(false);
     const [isLiked, setIsLiked] = useState(false);
+    const [isInfoOpen, setIsInfoOpen] = useState(false);
 
     return (
       <div className="product-wrapper">
@@ -37,14 +43,14 @@ export default function Home() {
               title="Sevimlilarga qo'shish"
             >
               <FiHeart 
-                size={18} 
+                size={16} 
                 color={isLiked ? "#ffffff" : "#dc2626"} 
                 fill={isLiked ? "#ffffff" : "none"} 
               />
             </button>
           </div>
 
-          {/* Pastki qism */}
+          {/* Pastki qism (Slayd panel) */}
           <div className={`product-bottom-wrap ${isClicked ? 'clicked' : ''}`}>
             
             {/* Chap tomon: Mahsulot nomi va narxi */}
@@ -60,7 +66,7 @@ export default function Home() {
                 onClick={() => setIsClicked(true)}
                 title="Savatchaga qo'shish"
               >
-                <FiShoppingBag size={18} />
+                <FiShoppingBag size={16} />
               </button>
             </div>
 
@@ -75,7 +81,7 @@ export default function Home() {
                 onClick={() => setIsClicked(false)}
                 title="Bekor qilish"
               >
-                <FiX size={18} />
+                <FiX size={16} />
               </button>
             </div>
 
@@ -83,20 +89,32 @@ export default function Home() {
 
         </div>
 
-        {/* Chap yuqori burchakdagi Info (i) tugmasi - Kattalashtirildi */}
-        <div className="product-info-overlay">
-          <div className="info-icon">
-            <FiInfo size={22} />
+        {/* Chap yuqori burchakdagi Info qismi va yopish tugmasi */}
+        <div className={`product-info-overlay ${isInfoOpen ? 'active' : ''}`}>
+          
+          {isInfoOpen && (
+            <button 
+              className="info-close-btn"
+              onClick={() => setIsInfoOpen(false)}
+              title="Yopish"
+            >
+              <FiX size={15} color="#ffffff" />
+            </button>
+          )}
+
+          <div className="info-icon" onClick={() => setIsInfoOpen(true)}>
+            <FiInfo size={16} />
           </div>
+
           <div className="info-contents">
-            <h4 className="fw-bold mb-3" style={{ fontSize: '15px', color: '#ffffff' }}>Xususiyatlari</h4>
+            <h4 className="fw-bold mb-2" style={{ fontSize: '13px', color: '#ffffff' }}>Xususiyatlari</h4>
             <table>
               <tbody>
                 <tr>
                   <th>Reyting</th>
                   <td>
                     <span className="d-flex align-items-center gap-1">
-                      <FiStar size={13} fill="#ffffff" color="#ffffff" /> {item.rating}
+                      <FiStar size={11} fill="#ffffff" color="#ffffff" /> {item.rating}
                     </span>
                   </td>
                 </tr>
@@ -125,44 +143,43 @@ export default function Home() {
     <div className="pb-5 bg-white product-page" style={{ fontFamily: "'Poppins', 'Segoe UI', sans-serif" }}>
 
       <style>{`
+        /* Mediada kichik ekranlarda qat'iy 2 tadan chiqishi uchun grid */
         .products-grid {
           display: grid;
-          grid-template-columns: repeat(1, 1fr);
-          gap: 20px;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
           justify-items: center;
+          padding: 0 4px;
         }
-        @media (min-width: 576px) {
-          .products-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (min-width: 992px) {
+        @media (min-width: 768px) {
           .products-grid {
             grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
           }
         }
         @media (min-width: 1200px) {
           .products-grid {
             grid-template-columns: repeat(5, 1fr);
-            gap: 16px;
+            gap: 14px;
           }
         }
 
+        /* Card o'lchami to'g'ridan-to'g'ri kichraytirildi (bo'sh joylarsiz) */
         .product-wrapper {
           width: 100%;
-          max-width: 235px;
-          height: 380px;
+          max-width: 175px;
+          height: 280px;
           background: #ffffff;
           position: relative;
           overflow: hidden;
-          border-radius: 16px;
-          box-shadow: 0 4px 15px rgba(220,38,38,0.06);
+          border-radius: 14px;
+          box-shadow: 0 3px 10px rgba(220,38,38,0.06);
           border: 1px solid rgba(220,38,38,0.15);
           transition: box-shadow 0.4s, transform 0.4s;
         }
         .product-wrapper:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 12px 25px rgba(220,38,38,0.2);
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(220,38,38,0.18);
         }
         
         .product-container {
@@ -173,7 +190,7 @@ export default function Home() {
         }
 
         .product-top {
-          height: 75%;
+          height: 74%;
           width: 100%;
           background-repeat: no-repeat;
           background-position: center center;
@@ -181,19 +198,19 @@ export default function Home() {
           position: relative;
         }
 
-        /* Like tugmasi va bosilgandagi animatsiya */
+        /* Like animatsiyasi */
         @keyframes heartPulse {
           0% { transform: scale(1); }
-          50% { transform: scale(1.35); }
+          50% { transform: scale(1.25); }
           100% { transform: scale(1); }
         }
 
         .product-like-btn {
           position: absolute;
-          top: 12px;
-          right: 12px;
-          width: 38px;
-          height: 38px;
+          top: 8px;
+          right: 8px;
+          width: 30px;
+          height: 30px;
           background: #ffffff;
           border-radius: 50%;
           display: flex;
@@ -202,7 +219,7 @@ export default function Home() {
           cursor: pointer;
           border: 1px solid rgba(220,38,38,0.2);
           transition: transform 0.2s, background-color 0.2s;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
           z-index: 5;
         }
         .product-like-btn:hover {
@@ -216,7 +233,7 @@ export default function Home() {
 
         .product-bottom-wrap {
           width: 200%;
-          height: 25%;
+          height: 26%;
           display: flex;
           transition: transform 0.4s ease-in-out;
         }
@@ -230,33 +247,33 @@ export default function Home() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 0 14px;
+          padding: 0 10px;
         }
 
         .panel-left {
           background: #ffffff;
         }
         .panel-left .details h1 {
-          font-size: 13px;
+          font-size: 11px;
           font-weight: 600;
           color: #111111;
-          margin: 0 0 2px 0;
+          margin: 0 0 1px 0;
           display: -webkit-box;
           -webkit-line-clamp: 1;
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
         .panel-left .details p {
-          font-size: 13px;
+          font-size: 11px;
           font-weight: 700;
           color: #dc2626;
           margin: 0;
         }
         .buy-action-btn {
-          width: 38px;
-          height: 38px;
+          width: 30px;
+          height: 30px;
           background: #dc2626;
-          border-radius: 10px;
+          border-radius: 8px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -275,22 +292,22 @@ export default function Home() {
           color: #ffffff;
         }
         .panel-right .details h1 {
-          font-size: 12px;
+          font-size: 10px;
           font-weight: 700;
           margin: 0 0 1px 0;
           color: #ffffff;
         }
         .panel-right .details p {
-          font-size: 11px;
+          font-size: 9px;
           opacity: 0.9;
           margin: 0;
           color: #ffffff;
         }
         .remove-action-btn {
-          width: 34px;
-          height: 34px;
+          width: 26px;
+          height: 26px;
           background: rgba(255,255,255,0.2);
-          border-radius: 8px;
+          border-radius: 6px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -304,61 +321,81 @@ export default function Home() {
           background: rgba(255,255,255,0.4);
         }
 
-        /* Chap yuqori burchakdagi Info qismi - Kengaytirildi */
+        /* Chap yuqori burchakdagi Info qismi va yopish tugmasi */
         .product-info-overlay {
           z-index: 9;
           background: #dc2626;
-          width: 170px;
-          height: 170px;
+          width: 100px;
+          height: 100px;
           position: absolute;
-          top: -85px;
-          left: -85px;
-          border-radius: 0px 0px 180px 0px;
+          top: -50px;
+          left: -50px;
+          border-radius: 0px 0px 110px 0px;
           transition: all 0.4s ease;
           overflow: hidden;
           cursor: pointer;
-          box-shadow: 4px 4px 15px rgba(220,38,38,0.3);
+          box-shadow: 2px 2px 10px rgba(220,38,38,0.3);
         }
-        .product-info-overlay:hover {
+        .product-info-overlay:hover, .product-info-overlay.active {
           width: 100%;
           left: 0;
           top: 0;
           border-radius: 0;
-          height: 75%;
+          height: 74%;
           cursor: default;
         }
         .info-icon {
           position: absolute;
-          left: 98px;
-          top: 98px;
+          left: 58px;
+          top: 58px;
           color: #ffffff;
           transition: opacity 0.2s;
         }
-        .product-info-overlay:hover .info-icon {
+        .product-info-overlay:hover .info-icon, .product-info-overlay.active .info-icon {
           opacity: 0;
         }
         
+        .info-close-btn {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: rgba(255,255,255,0.2);
+          border: none;
+          border-radius: 50%;
+          width: 26px;
+          height: 26px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          z-index: 10;
+          transition: background 0.2s;
+        }
+        .info-close-btn:hover {
+          background: rgba(255,255,255,0.4);
+        }
+
         .info-contents {
-          padding: 28px;
+          padding: 16px;
           opacity: 0;
-          transform: translateY(-15px);
+          transform: translateY(-8px);
           transition: opacity 0.3s ease, transform 0.3s ease;
           color: #ffffff;
         }
-        .product-info-overlay:hover .info-contents {
+        .product-info-overlay:hover .info-contents, .product-info-overlay.active .info-contents {
           opacity: 1;
           transform: translateY(0);
         }
         .info-contents table {
           width: 100%;
-          font-size: 13px;
+          font-size: 11px;
           text-align: left;
           border-collapse: collapse;
           color: #ffffff;
         }
         .info-contents th, .info-contents td {
-          padding: 8px 0;
-          border-bottom: 1px solid rgba(255,255,255,0.25);
+          padding: 4px 0;
+          border-bottom: 1px solid rgba(255,255,255,0.2);
           color: #ffffff;
         }
       `}</style>
